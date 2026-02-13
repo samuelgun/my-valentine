@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моя Валентинка</title>
+    <style>
+        /* 1. Нежно-розовый фон */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom, #ffe4e1, #ffc0cb);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 2. Дождик из сердечек */
+        .heart-rain {
+            position: absolute;
+            top: -20px;
+            color: #ff4d6d;
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+
+        /* 3. Кнопка-сердечко */
+        #main-heart {
+            font-size: 100px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 10;
+            transition: transform 0.3s;
+            animation: pulse 1.5s infinite;
+            filter: drop-shadow(0 0 10px rgba(0,0,0,0.1));
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Кнопка вкл/выкл музыку */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border: 2px solid #ff4d6d;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 24px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* 4. Белая открытка */
+        .card {
+            display: none; 
+            background: white;
+            width: 320px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            z-index: 20;
+            position: relative;
+            animation: appear 0.8s ease-out;
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(50px) scale(0.5); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        h2 { color: #ff4d6d; margin-top: 0; }
+        
+        textarea {
+            width: 100%;
+            height: 100px;
+            border: 1px dashed #ffc0cb;
+            border-radius: 10px;
+            padding: 10px;
+            outline: none;
+            font-family: inherit;
+            resize: none;
+            margin-bottom: 15px;
+        }
+
+        .close-btn {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="c:\Users\AQTAU 32\Downloads\Каспийский Груз - Любовь HD1080.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="music-control" onclick="toggleMusic()" id="musicIcon">🔇</div>
+
+    <button id="main-heart" onclick="openCard()">❤️</button>
+
+    <div class="card" id="card">
+        <h2>Для любимки Akmikoshh💕</h2>
+        <p>Пусть твоё сердце всегда будет наполнено любовью❤️, а жизнь — людьми, которые тебя ценят😘.
+            Пусть любовь окружает тебя не только сегодня, а все 365 дней в году❤️🫶🏻.
+        </p>
+        <br>
+        <button class="close-btn" onclick="closeCard()">Закрыть</button>
+    </div>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicIcon');
+
+        // Дождь из сердечек
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-rain');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            heart.style.opacity = Math.random();
+            heart.style.fontSize = Math.random() * 15 + 10 + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 200);
+
+        // Открытие открытки
+        function openCard() {
+            music.play();
+            musicBtn.innerHTML = "🔊"; // Меняем иконку на включенную
+            document.getElementById('card').style.display = 'block';
+            document.getElementById('main-heart').style.display = 'none';
+        }
+
+        function closeCard() {
+            document.getElementById('card').style.display = 'none';
+            document.getElementById('main-heart').style.display = 'block';
+        }
+
+        // Включение/выключение музыки
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                musicBtn.innerHTML = "🔊";
+            } else {
+                music.pause();
+                musicBtn.innerHTML = "🔇";
+            }
+        }
+    </script>
+</body>
+</html>
